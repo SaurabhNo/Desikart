@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DesiKart – Your Neighbourhood, Delivered</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Baloo+2:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- TOAST -->
+<div id="toast" class="toast"></div>
+
+<!-- OVERLAY -->
+<div id="overlay" class="overlay" onclick="closeCart()"></div>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-left">
+    <button class="nav-icon-btn" id="homeBtn" onclick="goHome()" title="Home">🏠</button>
+    <div class="brand" onclick="goHome()">
+      <span class="brand-desi">Desi</span><span class="brand-kart">Kart</span>
+      <span class="brand-tag">⚡ 10 min delivery</span>
+    </div>
+  </div>
+  <div class="nav-center">
+    <div class="search-wrap" id="searchWrap">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="searchInput" placeholder="Search shops, products…" oninput="filterShops()" />
+    </div>
+  </div>
+  <div class="nav-right">
+    <div id="userArea">
+      <button class="btn-login" onclick="showPage('login')">Login</button>
+      <button class="btn-signup" onclick="showPage('signup')">Sign Up</button>
+    </div>
+    <button class="cart-btn" onclick="toggleCart()">
+      🛒
+      <span class="cart-badge" id="cartBadge">0</span>
+    </button>
+  </div>
+</nav>
+
+<!-- ===== PAGES ===== -->
+
+<!-- HOME PAGE -->
+<div id="homePage" class="page active">
+  <div class="hero">
+    <div class="hero-content">
+      <h1>Fresh from your <span class="highlight">neighbourhood</span></h1>
+      <p>50+ local shops · Groceries, Snacks, Medicines & more · Delivered in minutes</p>
+      <div class="hero-chips">
+        <span class="chip" onclick="filterCategory('grocery')">🥦 Grocery</span>
+        <span class="chip" onclick="filterCategory('snacks')">🍟 Snacks</span>
+        <span class="chip" onclick="filterCategory('dairy')">🥛 Dairy</span>
+        <span class="chip" onclick="filterCategory('pharma')">💊 Pharma</span>
+        <span class="chip" onclick="filterCategory('bakery')">🥐 Bakery</span>
+        <span class="chip" onclick="filterCategory('all')">🏪 All Shops</span>
+      </div>
+    </div>
+    <div class="hero-map">
+      <div class="map-preview">
+        <div class="map-grid"></div>
+        <div class="map-label">📍 Map Preview – Your Area</div>
+        <div class="map-marker" style="top:30%;left:40%">🏪</div>
+        <div class="map-marker" style="top:55%;left:65%">🏪</div>
+        <div class="map-marker" style="top:70%;left:25%">🏪</div>
+        <div class="map-marker" style="top:20%;left:70%">🏪</div>
+        <div class="map-marker pulse" style="top:45%;left:50%">📍</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-title">
+    <h2>🏪 Shops Near You</h2>
+    <span id="shopCount" class="shop-count"></span>
+  </div>
+  <div class="shops-grid" id="shopsGrid"></div>
+</div>
+
+<!-- SHOP PAGE -->
+<div id="shopPage" class="page">
+  <div class="page-header">
+    <button class="back-btn" onclick="goHome()">← Back</button>
+    <div id="shopHeader"></div>
+  </div>
+  <div class="products-grid" id="productsGrid"></div>
+</div>
+
+<!-- LOGIN PAGE -->
+<div id="loginPage" class="page auth-page">
+  <div class="auth-card">
+    <button class="back-btn" onclick="goHome()">← Back</button>
+    <div class="auth-logo">🛒 DesiKart</div>
+    <h2>Welcome Back!</h2>
+    <p class="auth-sub">Login to continue shopping</p>
+    <div class="form-group">
+      <label>Email</label>
+      <input type="email" id="loginEmail" placeholder="you@example.com" />
+    </div>
+    <div class="form-group">
+      <label>Password</label>
+      <input type="password" id="loginPassword" placeholder="••••••••" />
+    </div>
+    <div id="loginError" class="auth-error"></div>
+    <button class="btn-primary full" onclick="login()">Login →</button>
+    <p class="auth-switch">Don't have an account? <span onclick="showPage('signup')">Sign Up</span></p>
+  </div>
+</div>
+
+<!-- SIGNUP PAGE -->
+<div id="signupPage" class="page auth-page">
+  <div class="auth-card">
+    <button class="back-btn" onclick="goHome()">← Back</button>
+    <div class="auth-logo">🛒 DesiKart</div>
+    <h2>Create Account</h2>
+    <p class="auth-sub">Join thousands of happy shoppers</p>
+    <div class="form-group">
+      <label>Full Name</label>
+      <input type="text" id="signupName" placeholder="Rahul Sharma" />
+    </div>
+    <div class="form-group">
+      <label>Email</label>
+      <input type="email" id="signupEmail" placeholder="you@example.com" />
+    </div>
+    <div class="form-group">
+      <label>Password</label>
+      <input type="password" id="signupPassword" placeholder="Min 6 characters" />
+    </div>
+    <div id="signupError" class="auth-error"></div>
+    <button class="btn-primary full" onclick="signup()">Create Account →</button>
+    <p class="auth-switch">Already have an account? <span onclick="showPage('login')">Login</span></p>
+  </div>
+</div>
+
+<!-- PROFILE PAGE -->
+<div id="profilePage" class="page auth-page">
+  <div class="auth-card profile-card">
+    <button class="back-btn" onclick="goHome()">← Back</button>
+    <div class="profile-avatar" id="profileAvatar"></div>
+    <h2 id="profileName"></h2>
+    <p class="profile-email" id="profileEmail"></p>
+    <div class="profile-stats">
+      <div class="stat"><span id="profileOrders">0</span><label>Orders</label></div>
+      <div class="stat"><span>⭐ 4.8</span><label>Rating</label></div>
+      <div class="stat"><span>Delhi</span><label>Location</label></div>
+    </div>
+    <div id="lastOrderSummary" class="last-order"></div>
+    <button class="btn-danger full" onclick="logout()">Logout 🚪</button>
+  </div>
+</div>
+
+<!-- PAYMENT PAGE -->
+<div id="paymentPage" class="page auth-page">
+  <div class="auth-card payment-card">
+    <button class="back-btn" onclick="toggleCart()">← Back to Cart</button>
+    <h2>💳 Checkout</h2>
+    <div class="order-summary-mini" id="orderSummaryMini"></div>
+    <div class="payment-methods">
+      <label class="pm-option" onclick="selectPayment('cod')">
+        <input type="radio" name="pm" value="cod" checked />
+        <span class="pm-icon">💵</span>
+        <span>Cash on Delivery</span>
+      </label>
+      <label class="pm-option" onclick="selectPayment('card')">
+        <input type="radio" name="pm" value="card" />
+        <span class="pm-icon">💳</span>
+        <span>Card</span>
+      </label>
+      <label class="pm-option" onclick="selectPayment('upi')">
+        <input type="radio" name="pm" value="upi" />
+        <span class="pm-icon">📱</span>
+        <span>UPI</span>
+      </label>
+    </div>
+    <div id="paymentFields"></div>
+    <button class="btn-primary full pay-btn" onclick="placeOrder()">Pay Now 🚀</button>
+  </div>
+</div>
+
+<!-- ORDER CONFIRMATION PAGE -->
+<div id="confirmPage" class="page auth-page">
+  <div class="auth-card confirm-card">
+    <div class="confirm-anim">🎉</div>
+    <h2>Order Placed Successfully!</h2>
+    <p class="auth-sub">Your order is on its way ⚡</p>
+    <div class="confirm-details" id="confirmDetails"></div>
+    <button class="btn-primary full" onclick="goHome()">Continue Shopping 🛒</button>
+  </div>
+</div>
+
+<!-- CART SIDEBAR -->
+<div id="cartSidebar" class="cart-sidebar">
+  <div class="cart-header">
+    <h3>🛒 Your Cart</h3>
+    <button class="cart-close" onclick="closeCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-footer">
+    <div class="cart-total">
+      Total: <strong id="cartTotal">₹0</strong>
+    </div>
+    <button class="btn-primary full" onclick="goCheckout()">Checkout →</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
